@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Perfect Pitch — Card 26</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    
+  body { margin:0; font-family:'DM Sans',sans-serif; min-height:100vh; display:flex; align-items:center; justify-content:center; padding:24px; box-sizing:border-box; }
+  @keyframes popIn { 0%{transform:scale(0.88);opacity:0} 60%{transform:scale(1.03)} 100%{transform:scale(1);opacity:1} }
+  @keyframes shake { 0%,100%{transform:translateX(0)} 20%{transform:translateX(-8px)} 40%{transform:translateX(8px)} 60%{transform:translateX(-5px)} 80%{transform:translateX(5px)} }
+  @keyframes fadeUp { from{opacity:0;transform:translateY(16px)} to{opacity:1;transform:translateY(0)} }
+  .opt-btn { display:block; width:100%; text-align:left; padding:13px 18px; border-radius:12px; border:1.5px solid rgba(180,150,120,0.25); background:rgba(255,252,248,0.8); font-family:'DM Sans',sans-serif; font-size:15px; font-weight:500; color:#3a2e28; cursor:pointer; transition:all 0.15s; letter-spacing:0.1px; margin-bottom:10px; }
+  .opt-btn:hover { background:rgba(200,170,140,0.2); }
+  .opt-btn.correct { background:#d4edda !important; border-color:#6abf82 !important; color:#1f6b38 !important; font-weight:700; cursor:default; }
+  .opt-btn.wrong { background:#fde8e8 !important; border-color:#e08080 !important; color:#b03030 !important; cursor:default; animation: shake 0.4s ease; }
+  .opt-btn.disabled { cursor:default; }
+
+  </style>
+</head>
+<body>
+  <img src="../uploads/minimal-background-simple-cream-design-vector_53876-156575.avif" style="position:fixed;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;pointer-events:none;" alt="">
+
+  <div style="position:relative;z-index:1;width:100%;max-width:660px;animation:fadeUp 0.5s ease;">
+    <div style="text-align:center;margin-bottom:20px;">
+      <div style="font-family:'Playfair Display',serif;font-size:22px;font-weight:700;color:#3a2e28;">Perfect Pitch</div>
+      <div style="font-size:11px;color:#9c8878;letter-spacing:2px;text-transform:uppercase;margin-top:4px;">Personality Quiz</div>
+    </div>
+
+    <div style="background:rgba(255,252,247,0.92);backdrop-filter:blur(12px);border-radius:24px;padding:clamp(24px,5vw,40px);box-shadow:0 8px 48px rgba(100,70,40,0.12);animation:popIn 0.4s ease;">
+      <div style="font-size:11px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:#c9a882;margin-bottom:16px;">Question 26 of 40</div>
+      <div style="font-family:'Playfair Display',serif;font-size:clamp(16px,2.5vw,20px);color:#3a2e28;line-height:1.65;margin-bottom:28px;font-weight:500;">They keep moving the goalposts. First they need more data. Then more stakeholder input. Then a better time.</div>
+      <div style="font-size:11px;font-weight:600;color:#9c8878;letter-spacing:1px;text-transform:uppercase;margin-bottom:14px;">Which personality type is this?</div>
+      <div id="options">
+        <button class="opt-btn" onclick="answer(0)">A)  The Dodger</button>
+<button class="opt-btn" onclick="answer(1)">B)  The Pleaser</button>
+<button class="opt-btn" onclick="answer(2)">C)  The Fighter</button>
+<button class="opt-btn" onclick="answer(3)">D)  The Sponge</button>
+      </div>
+      <div id="feedback" style="margin-top:16px;min-height:32px;display:flex;align-items:center;gap:10px;font-size:15px;font-weight:600;"></div>
+    </div>
+  </div>
+
+  <script>
+    var answered = false;
+    var correctIndex = 0;
+
+    function answer(i) {
+      if (answered) return;
+      answered = true;
+      var btns = document.querySelectorAll('.opt-btn');
+      var correct = i === correctIndex;
+      btns[i].classList.add(correct ? 'correct' : 'wrong');
+      btns.forEach(function(b) { b.classList.add('disabled'); b.onclick = null; });
+      var fb = document.getElementById('feedback');
+      fb.innerHTML = correct
+        ? '<span style="font-size:22px">✅</span><span style="color:#1f6b38">Correct!</span>'
+        : '<span style="font-size:22px">❌</span><span style="color:#b03030">Not quite!</span>';
+      playSound(correct);
+    }
+
+    function playSound(correct) {
+      try {
+        var ctx = new (window.AudioContext || window.webkitAudioContext)();
+        if (correct) {
+          [[523.25,0],[659.25,0.12],[783.99,0.24],[1046.5,0.36]].forEach(function(p) {
+            var o = ctx.createOscillator(), g = ctx.createGain();
+            o.connect(g); g.connect(ctx.destination);
+            o.type = 'sine'; o.frequency.value = p[0];
+            g.gain.setValueAtTime(0, ctx.currentTime+p[1]);
+            g.gain.linearRampToValueAtTime(0.18, ctx.currentTime+p[1]+0.02);
+            g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime+p[1]+0.3);
+            o.start(ctx.currentTime+p[1]); o.stop(ctx.currentTime+p[1]+0.35);
+          });
+        } else {
+          [[220,0],[196,0.18],[174.6,0.36]].forEach(function(p) {
+            var o = ctx.createOscillator(), g = ctx.createGain();
+            o.connect(g); g.connect(ctx.destination);
+            o.type = 'sawtooth'; o.frequency.value = p[0];
+            g.gain.setValueAtTime(0, ctx.currentTime+p[1]);
+            g.gain.linearRampToValueAtTime(0.15, ctx.currentTime+p[1]+0.02);
+            g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime+p[1]+0.25);
+            o.start(ctx.currentTime+p[1]); o.stop(ctx.currentTime+p[1]+0.3);
+          });
+        }
+      } catch(e) {}
+    }
+  </script>
+</body>
+</html>
